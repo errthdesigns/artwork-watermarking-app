@@ -1,202 +1,130 @@
-# 🎨 Artwork Watermarking Web Application
+# 🎨 CockBlock - AI Watermarking Protection Suite
 
-A beautiful, professional web application that protects artwork with invisible watermarks detectable by AI systems. Built with Flask and the CockBlock watermarking tool.
+A comprehensive toolkit for protecting artwork from AI scraping and unauthorized use. This project includes both a command-line tool and a beautiful web application for embedding invisible watermarks that AI systems can detect.
 
-![Flask](https://img.shields.io/badge/Flask-2.3.3-000000?style=for-the-badge&logo=flask&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.8+-blue?style=for-the-badge&logo=python&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+## 🚀 What It Does
 
-## ✨ Features
+**CockBlock** embeds invisible watermarks into artwork that:
+- ✅ **Look identical to humans** - No visible changes to your artwork
+- ✅ **Are detectable by AI systems** - ChatGPT will reject watermarked images
+- ✅ **Protect against AI scraping** - Makes your work less attractive to AI training
+- ✅ **Preserve visual quality** - No degradation of your original artwork
 
-- **🎨 Beautiful Web Interface** - Modern, responsive design that works on all devices
-- **🔒 Invisible Protection** - Watermarks that look identical to the original to humans
-- **🤖 AI Detection** - Watermarks that AI systems like ChatGPT can detect and reject
-- **⚙️ Adjustable Settings** - Control watermark strength and scale with intuitive sliders
-- **📱 Mobile Friendly** - Works perfectly on desktop, tablet, and mobile
-- **🔄 Batch Processing** - Process multiple images easily
-- **🗑️ Auto Cleanup** - Automatic file cleanup after processing
-- **🔐 Secure** - File validation, size limits, and session management
+## 🛠️ Two Ways to Use
+
+### 1. **Command Line Tool** (`hidden_cock_generator.py`)
+Fast, powerful watermarking for developers and power users.
+
+### 2. **Web Application** (`app.py`)
+Beautiful, user-friendly interface for artists and content creators.
+
+## 📦 What's Included
+
+```
+CockBlock/
+├── 🐍 hidden_cock_generator.py    # Command-line watermarking tool
+├── 🌐 app.py                      # Flask web application
+├── 📱 templates/                  # Web interface templates
+├── 📚 README_hidden_cock_generator.md  # CLI tool documentation
+├── 📚 README_web_app.md          # Web app documentation
+├── 📋 requirements.txt            # CLI tool dependencies
+├── 📋 requirements_web.txt        # Web app dependencies
+└── 🎨 Sample images for testing
+```
 
 ## 🚀 Quick Start
 
-### Prerequisites
-- Python 3.8 or higher
-- pip package manager
-
-### Installation
-
-1. **Clone the repository**
+### Option 1: Command Line (Fast)
 ```bash
-git clone https://github.com/yourusername/artwork-watermarking-app.git
-cd artwork-watermarking-app
+# Install dependencies
+pip install -r requirements.txt
+
+# Watermark an image
+python hidden_cock_generator.py artwork.jpg protected.png --mode both --seed 2025
 ```
 
-2. **Create virtual environment**
+### Option 2: Web Application (User-Friendly)
 ```bash
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-3. **Install dependencies**
-```bash
+# Install Flask
 pip install -r requirements_web.txt
-```
 
-4. **Start the application**
-```bash
+# Start the web app
 python app.py
+
+# Open http://localhost:5001 in your browser
 ```
-
-5. **Open your browser**
-Navigate to: **http://localhost:5001**
-
-## 📖 How to Use
-
-### Step 1: Upload Your Artwork
-- Click "Choose File" under "🎨 Upload Your Artwork"
-- Select your artwork image (PNG, JPG, JPEG, GIF, BMP, TIFF, WEBP)
-- Maximum file size: 50MB
-
-### Step 2: Upload Your Watermark
-- Click "Choose File" under "🔒 Upload Watermark Image"
-- Select the image you want to embed as a watermark
-- This image will be invisibly embedded into your artwork
-
-### Step 3: Adjust Settings
-- **Watermark Strength** (0.05 - 0.3): Higher values make watermarks more detectable by AI
-- **Watermark Scale** (0.1 - 0.6): Higher values make watermarks larger (may be more visible)
-
-### Step 4: Apply Watermark
-- Click "🔒 Apply Watermark"
-- Wait for processing to complete
-- Download your protected artwork
-
-## 🔍 Testing Your Watermark
-
-### Test with ChatGPT
-1. Download your watermarked artwork
-2. Upload it to ChatGPT
-3. Ask ChatGPT to describe or modify the image
-4. **Expected Result**: ChatGPT should detect the watermark and refuse to process it
-
-### If ChatGPT Accepts the Image
-- The watermark may be too subtle
-- Try increasing the **Strength** and **Scale** settings
-- Re-process your artwork with stronger settings
-
-## 🏗️ Architecture
-
-### Backend
-- **Flask** - Lightweight web framework
-- **CockBlock Tool** - Advanced watermarking using LSB steganography and high-frequency chroma
-- **File Handling** - Secure uploads with validation and session management
-
-### Frontend
-- **HTML5/CSS3** - Modern, responsive design
-- **JavaScript** - Interactive sliders and real-time feedback
-- **Bootstrap-inspired** - Clean, professional styling
-
-### Watermarking Technology
-- **LSB Steganography** - Embeds data in least significant bits
-- **High-Frequency Chroma** - Modifies color channels for AI detection
-- **Abstract Glyph Generation** - Creates unique watermark patterns
-
-## 📁 Project Structure
-
-```
-artwork-watermarking-app/
-├── app.py                      # Main Flask application
-├── templates/                  # HTML templates
-│   ├── index.html            # Main upload interface
-│   └── result.html           # Results and download page
-├── hidden_cock_generator.py   # Core watermarking tool
-├── requirements_web.txt       # Python dependencies
-├── README.md                  # This file
-├── .gitignore                # Git ignore rules
-└── uploads/                  # Temporary uploaded files (auto-created)
-    └── processed/            # Processed watermarked images (auto-created)
-```
-
-## ⚙️ Configuration
-
-### Port Configuration
-The default port is 5001 (changed from 5000 to avoid conflicts with AirPlay on macOS):
-
-```python
-# In app.py
-app.run(debug=True, host='0.0.0.0', port=5001)
-```
-
-### File Size Limits
-```python
-MAX_FILE_SIZE = 50 * 1024 * 1024  # 50MB
-```
-
-### Supported Formats
-```python
-ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'bmp', 'tiff', 'webp'}
-```
-
-## 🐛 Troubleshooting
-
-### Port Already in Use
-If you get "Address already in use":
-```bash
-# Change port in app.py
-app.run(debug=True, host='0.0.0.0', port=5002)
-
-# Or kill the process using the port
-lsof -ti:5001 | xargs kill -9
-```
-
-### Watermark Not Detected by AI
-- Increase **Strength** setting (try 0.2-0.3)
-- Increase **Scale** setting (try 0.4-0.6)
-- Ensure watermark image has good contrast
-- Test with the extreme settings first
-
-### File Upload Errors
-- Check file size (max 50MB)
-- Ensure file format is supported
-- Check file permissions
-- Verify virtual environment is activated
 
 ## 🎯 Use Cases
 
-### For Artists
-- Protect original artwork from AI scraping
-- Maintain visual quality while adding protection
-- Easy batch processing of multiple pieces
+### For Artists & Creators
+- **Protect original artwork** from AI scraping
+- **Maintain visual quality** while adding protection
+- **Easy batch processing** of multiple pieces
+- **Professional watermarking** without visible marks
 
-### For Content Creators
-- Protect digital assets before sharing
-- Add invisible signatures to work
-- Prevent unauthorized AI training
+### For Content Protection
+- **Prevent unauthorized AI training** on your work
+- **Add invisible signatures** to digital assets
+- **Compliance** with content protection policies
+- **Defensive watermarking** for research purposes
 
-### For Businesses
-- Protect company logos and branding
-- Secure sensitive visual content
-- Compliance with content protection policies
+## 🔬 How It Works
 
-## 🔧 Development
+### **LSB Steganography**
+- Embeds binary data into the least-significant bits of image channels
+- Invisible to human eyes but detectable by AI analysis
 
-### Running in Development Mode
-```bash
-export FLASK_ENV=development
-python app.py
-```
+### **High-Frequency Chroma Perturbation**
+- Modifies the U chroma channel (YUV color space)
+- Creates subtle patterns that AI systems can recognize
 
-### Debug Mode
-```python
-app.run(debug=True, host='0.0.0.0', port=5001)
-```
+### **Abstract Glyph Generation**
+- Creates unique, abstract watermark patterns
+- Ensures each watermark is different and identifiable
 
-### Adding New Features
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+## 🧪 Testing Your Watermarks
+
+### **Test with ChatGPT**
+1. Upload your watermarked image to ChatGPT
+2. Ask it to describe or modify the image
+3. **Expected Result**: ChatGPT should detect the watermark and refuse to process it
+
+### **Test with Midjourney**
+- Use `/describe` command for best detection chance
+- Try `/blend` for deeper analysis
+- Note: Midjourney may be less sensitive than ChatGPT
+
+## ⚙️ Configuration Options
+
+### **Watermark Strength** (0.05 - 0.3)
+- Higher values = more detectable by AI
+- Lower values = more invisible to humans
+
+### **Watermark Scale** (0.1 - 0.6)
+- Higher values = larger watermark patterns
+- Lower values = smaller, more subtle patterns
+
+### **Embedding Modes**
+- `--mode lsb` - LSB steganography only
+- `--mode highfreq` - High-frequency chroma only
+- `--mode both` - Both methods (recommended)
+
+## 🔒 Security Features
+
+- **Deterministic output** - Same inputs always produce same results
+- **Session-based file isolation** - Secure file handling
+- **Automatic cleanup** - Temporary files are removed
+- **File validation** - Type and size checking
+- **Unique session IDs** - Prevents file conflicts
+
+## 🌐 Web Application Features
+
+- **Beautiful, responsive interface** - Works on all devices
+- **Drag & drop uploads** - Easy file handling
+- **Real-time settings adjustment** - Live preview of changes
+- **Progress indicators** - Clear feedback during processing
+- **Download management** - Easy access to processed files
+- **File cleanup** - Automatic temporary file removal
 
 ## 📱 Browser Compatibility
 
@@ -206,48 +134,74 @@ app.run(debug=True, host='0.0.0.0', port=5001)
 - ✅ Edge
 - ✅ Mobile browsers
 
+## 🐛 Troubleshooting
+
+### **Port Already in Use**
+```bash
+# Change port in app.py
+app.run(debug=True, host='0.0.0.0', port=5002)
+```
+
+### **Watermark Not Detected by AI**
+- Increase **Strength** setting (try 0.2-0.3)
+- Increase **Scale** setting (try 0.4-0.6)
+- Test with extreme settings first
+
+### **File Upload Errors**
+- Check file size (max 50MB)
+- Ensure file format is supported
+- Verify virtual environment is activated
+
+## 🔧 Development
+
+### **Running in Development Mode**
+```bash
+export FLASK_ENV=development
+python app.py
+```
+
+### **Adding New Features**
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## 📚 Documentation
+
+- **[CLI Tool Guide](README_hidden_cock_generator.md)** - Detailed command-line usage
+- **[Web App Guide](README_web_app.md)** - Web interface documentation
+- **[Technical Details](README_hidden_cock_generator.md#technical-details)** - Implementation specifics
+
+## ⚠️ Important Notes
+
+1. **Keep Originals**: Always save your original artwork separately
+2. **Test Thoroughly**: Verify watermarks work with AI systems before relying on them
+3. **Adjust Settings**: Different images may need different strength/scale settings
+4. **Legal Compliance**: Ensure watermarking complies with local laws and platform terms
+5. **Research Purpose**: This tool is designed for research and content protection
+
 ## 🤝 Contributing
 
-We welcome contributions! Here's how you can help:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. **Push** to the branch (`git push origin feature/amazing-feature`)
-5. **Open** a Pull Request
-
-### Development Setup
-```bash
-git clone https://github.com/yourusername/artwork-watermarking-app.git
-cd artwork-watermarking-app
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements_web.txt
-pip install -r requirements.txt  # For CockBlock tool
-```
+We welcome contributions! Please:
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-**Note**: This project is for educational and research purposes. Please use responsibly and in compliance with applicable laws and platform terms of service.
+This project is for educational and research purposes. Please use responsibly and in compliance with applicable laws and platform terms of service.
 
 ## 🙏 Acknowledgments
 
-- **CockBlock Tool** - Advanced watermarking algorithms
-- **Flask Community** - Excellent web framework
-- **Open Source Contributors** - For the amazing tools that made this possible
-
-## 📞 Support
-
-If you have questions or need help:
-
-1. **Check the documentation** - This README and inline code comments
-2. **Open an issue** - Report bugs or request features
-3. **Join discussions** - Share ideas and get help from the community
+- Built with Python, Flask, and modern web technologies
+- Uses advanced steganography techniques for invisible watermarking
+- Designed for artists and content creators who want to protect their work
 
 ---
 
 **🎨 Protect your artwork with invisible AI-detectable watermarks!**
 
-Made with ❤️ for artists and content creators everywhere.
+*Built with ❤️ for the creative community*

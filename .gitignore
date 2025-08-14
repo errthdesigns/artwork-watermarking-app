@@ -29,17 +29,6 @@ ENV/
 env.bak/
 venv.bak/
 
-# Flask
-instance/
-.webassets-cache
-
-# Environment variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
 # IDE
 .vscode/
 .idea/
@@ -47,70 +36,47 @@ instance/
 *.swo
 *~
 
-# macOS
+# OS
 .DS_Store
-.AppleDouble
-.LSOverride
-Icon
+.DS_Store?
 ._*
-.DocumentRevisions-V100
-.fseventsd
 .Spotlight-V100
-.TemporaryItems
 .Trashes
-.VolumeIcon.icns
-.com.apple.timemachine.donotpresent
-.AppleDB
-.AppleDesktop
-Network Trash Folder
-Temporary Items
-.apdisk
-
-# Windows
-Thumbs.db
 ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-*.cab
-*.msi
-*.msm
-*.msp
-*.lnk
+Thumbs.db
 
-# Linux
-*~
-.fuse_hidden*
-.directory
-.Trash-*
-.nfs*
+# Project specific
+uploads/
+processed/
+out/
+in/
+
+# Exclude generated watermarked images (too many, too large)
+*watermarked*.png
+*watermarked*.jpg
+*midjourney*.png
+*midjourney*.jpg
+*decoded*.png
+*mask*.png
+
+# Keep specific test images for documentation
+!watermark.png
+!your_artwork.jpeg
+!sample.jpg
+!test_art.jpg
+!wm.png
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
 
 # Temporary files
 *.tmp
 *.temp
-*.log
-*.pid
-*.seed
-*.pid.lock
-
-# Upload and processed directories (will be created by app)
-uploads/
-processed/
-
-# Test images and outputs (keep only source files)
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.bmp
-*.tiff
-*.webp
-!watermark.png
-!your_artwork.jpeg
-
-# Keep only essential source files
-!hidden_cock_generator.py
-!app.py
-!requirements*.txt
-!README*.md
-!templates/
-!batch_process.py
+temp/
+tmp/
