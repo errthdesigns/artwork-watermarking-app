@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watermark Applied Successfully!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .success-message h3 {
+            margin-bottom: 10px;
+            color: #155724;
+        }
+
+        .download-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .download-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            margin: 10px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        .info-section {
+            background: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .info-section h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .info-section ul {
+            color: #34495e;
+            line-height: 1.6;
+        }
+
+        .info-section li {
+            margin-bottom: 8px;
+        }
+
+        .action-buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 0 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .file-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .file-info h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .file-info p {
+            color: #34495e;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Watermark Applied!</h1>
+            <p>Your artwork has been successfully protected with an invisible watermark</p>
+        </div>
+
+        <div class="content">
+            <div class="success-message">
+                <h3>🎉 Success!</h3>
+                <p>{{ message }}</p>
+            </div>
+
+            <div class="file-info">
+                <h4>📁 File Information</h4>
+                <p><strong>Session ID:</strong> {{ session_id }}</p>
+                <p><strong>Watermarked Image:</strong> {{ watermarked_image }}</p>
+            </div>
+
+            <div class="download-section">
+                <h3>⬇️ Download Your Watermarked Artwork</h3>
+                <p style="margin-bottom: 20px; color: #7f8c8d;">
+                    Click the button below to download your protected artwork
+                </p>
+                <a href="{{ url_for('download_file', filename=watermarked_image) }}" class="download-btn">
+                    🔒 Download Watermarked Artwork
+                </a>
+            </div>
+
+            <div class="warning-box">
+                <h4>⚠️ Important Notes</h4>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Invisible to Humans:</strong> Your artwork looks identical to the original</li>
+                    <li><strong>AI Detectable:</strong> AI systems like ChatGPT will detect the hidden watermark</li>
+                    <li><strong>Test It:</strong> Upload the watermarked image to ChatGPT to verify protection</li>
+                    <li><strong>Keep Original:</strong> Save your original artwork separately</li>
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h4>🔍 How to Test Your Watermark</h4>
+                <ol style="margin-left: 20px;">
+                    <li><strong>Download</strong> your watermarked artwork</li>
+                    <li><strong>Upload to ChatGPT</strong> and ask it to describe or modify the image</li>
+                    <li><strong>Expected Result:</strong> ChatGPT should detect the watermark and refuse to process it</li>
+                    <li><strong>If Accepted:</strong> The watermark may need to be stronger</li>
+                </ol>
+            </div>
+
+            <div class="action-buttons">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">🔄 Process Another Image</a>
+                <a href="{{ url_for('cleanup_files', session_id=session_id) }}" class="btn btn-danger" 
+                   onclick="return confirm('Are you sure you want to delete all files for this session?')">
+                    🗑️ Clean Up Files
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-download after 3 seconds (optional)
+        setTimeout(function() {
+            const downloadBtn = document.querySelector('.download-btn');
+            if (downloadBtn) {
+                downloadBtn.style.background = 'linear-gradient(135deg, #27ae60 0%, #2ecc71 100%)';
+                downloadBtn.textContent = '🔒 Download Now (Recommended)';
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

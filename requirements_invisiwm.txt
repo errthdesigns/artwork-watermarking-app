@@ -1,0 +1,4 @@
+invisible-watermark
+opencv-python
+pillow
+cryptography
